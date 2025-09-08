@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Animos Valesita 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .tab-btn {
+            background: #fff;
+            color: #8e24aa;
+            border: none;
+            border-bottom: 3px solid #ddd;
+            font-size: 1.13em;
+            font-family: 'Montserrat', sans-serif;
+            padding: 12px 26px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 18px 18px 0 0;
+            margin: 0 4px;
+            outline: none;
+        }
+        .tab-btn.active {
+            border-bottom: 4px solid #8e24aa;
+            background: #f3e6ff;
+            color: #ba68c8;
+        }
+        .tab-content {
+            display: none;
+            max-width: 98vw;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.93);
+            border-radius: 18px;
+            box-shadow: 0 6px 28px rgba(160, 44, 120, 0.18);
+            padding: 35px 14px;
+            margin-bottom: 32px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.6s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0;}
+            to { opacity: 1;}
+        }
+        .mensaje {
+            font-size: 1.27em;
+            color: #7e57c2;
+            margin-bottom: 23px;
+            line-height: 1.7;
+            text-align: center;
+        }
+        .img-personalizada {
+            width: 80vw;
+            max-width: 340px;
+            border-radius: 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 16px rgba(160, 44, 120, 0.11);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .firma {
+            margin-top: 22px;
+            color: #f48fb1;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.13em;
+            text-align: center;
+        }
+        .boton-cambiar {
+            margin-top: 14px;
+            background: linear-gradient(90deg,#ba68c8 0%,#8e24aa 100%);
+            color: #fff;
+            border: none;
+            border-radius: 15px;
+            padding: 8px 22px;
+            font-size: 1.03em;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(160, 44, 120, 0.13);
+            transition: background 0.3s;
+            margin-bottom: 8px;
+        }
+        .boton-cambiar:hover {
+            background: #8e24aa;
+        }
+        .score {
+            font-size: 1.18em;
+            color: #ba68c8;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .game-container {
+            position: relative;
+            width: 100vw;
+            max-width: 380px;
+            min-height: 320px;
+            height: 320px;
+            background: linear-gradient(120deg,#ffe5fa 0%,#e0c3fc 100%);
+            border: 3px solid #e1bee7;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(160,44,120,0.13);
+            margin-bottom: 16px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #player {
+            position: absolute;
+            bottom: 13px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 58px;
+            background: none;
+            font-size: 2.7em;
+            transition: left 0.18s;
+            z-index: 2;
+            filter: drop-shadow(0 4px 7px #ba68c8);
+        }
+        .heart {
+            position: absolute;
+            top: 0;
+            font-size: 2.3em;
+            pointer-events: none;
+            user-select: none;
+            transition: top 0.2s;
+            filter: drop-shadow(0 2px 7px #ba68c8);
+            z-index: 1;
+        }
+        .good-message {
+            color: #43a047;
+            font-size: 1.25em;
+            margin-top: 17px;
+            background: #fffbe8;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(160,44,120,0.13);
+            animation: bounceIn 1.2s;
+            text-align: center;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.7); opacity: 0;}
+            85% { transform: scale(1.13);}
+            100% { transform: scale(1); opacity: 1;}
+        }
+        .touch-controls {
+            display: flex;
+            justify-content: center;
+            margin: 4px 0 0 0;
+            gap: 24px;
+        }
+        .touch-btn {
+            background: linear-gradient(90deg,#ba68c8 0%,#8e24aa 100%);
+            color: #fff;
+            font-size: 2em;
+            border: none;
+            border-radius: 50%;
+            width: 58px;
+            height: 58px;
+            box-shadow: 0 2px 8px rgba(160,44,120,0.11);
+            cursor: pointer;
+            transition: background 0.22s;
+        }
+        .touch-btn:active {
+            background: #8e24aa;
+        }
+        @media (max-width: 600px) {
+            .tab-content {padding: 20px 2vw;}
+            .game-container {height: 45vw; min-height: 220px; max-width: 98vw;}
+            #player {width: 44px; height: 44px; font-size: 2em;}
+            .heart {font-size: 1.6em;}
+        }
+        /* Música flotante */
+        .music-player {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            z-index: 100;
+            background: rgba(255,255,255,0.82);
+            border-radius: 20px;
+            box-shadow: 0 2px 8px #ba68c844;
+            padding: 7px 16px 7px 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 1em;
+        }
+        .music-player span {
+            color: #ba68c8;
+            font-size: 1.1em;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+        }
+    </style>
+</head>
+<body>
+<!-- Música flotante, cambia "cancion_valeria.mp3" por el archivo que desees -->
+<div class="music-player">
+    <span>🎶</span>
+    <audio id="audioValeria" src="musica2.mp3" autoplay loop preload="auto"></audio>
+    <span>Musiquita</span>
+</div>
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab(0)">Carta 💌</button>
+    <button class="tab-btn" onclick="showTab(1)">Juego de Corazones 💖</button>
+</div>
+
+<div id="tabCarta" class="tab-content active">
+    <div class="mensaje" id="mensajeCarta">
+        Valesita,<br>
+        Sé que es dificil pasar esto y mas sabiendo que es la persona a la que te enamoraste
+        despues de muchisimo tiempo y asi como a ti, me duele demasiado que el se haya portado
+        de esa manera tan mala contigo despues de toda la confianza que le diste,
+        pero tambien es bueno que pienses en ti y que sepas que el no valia la pena,
+        de verdad tu vales mucho mas que eso, espero que el se de cuenta pronto 
+        de la persona tan hermosa que dejo ir, pero yo se que la vida te tiene cosas
+        reservadas y esas cosas valen lo que realmente te mereces.<br>
+        <strong>Te admiro mucho, nunca dejes de sonreír por alguien que no vale la pena</strong>
+    </div>
+    <!-- Reemplaza la imagen aquí -->
+    <img src="valeria.jpg" alt="Imagen especial de Valeria" class="img-personalizada" id="imagenValeria">
+    <br>
+    <div class="firma">
+        Hecho para Valesita att : Aldo
+    </div>
+</div>
+
+<div id="tabGame" class="tab-content">
+    <div class="score" id="scoreText">Corazones atrapados: 0</div>
+    <div class="game-container" id="gameContainer">
+        <div id="player">🦄</div>
+    </div>
+    <div class="touch-controls">
+        <button class="touch-btn" onclick="moveLeft()" aria-label="Mover a la izquierda">⬅️</button>
+        <button class="touch-btn" onclick="moveRight()" aria-label="Mover a la derecha">➡️</button>
+    </div>
+    <button class="boton-cambiar" onclick="startGame()">Jugar de nuevo</button>
+    <div class="good-message" id="goodMessage" style="display:none">
+        ¡Valesitaa, lo hiciste increíble!<br>
+        <strong>Puede ser muy tonto esto pero realmente me encanta que te aferres demasiado a tus cosas
+            y eso vaya que te hace muy especial, TE QUIERO MUCHO </strong>
+    </div>
+</div>
+
+<script>
+    // Tabs
+    function showTab(idx) {
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === idx);
+        });
+        document.querySelectorAll('.tab-content').forEach((tab, i) => {
+            tab.classList.toggle('active', i === idx);
+        });
+        if(idx === 1) startGame();
+    }
+    // Imagenes carta
+    const imagenesCarta = [
+        "valeria.jpg", // Puedes reemplazar este nombre por el archivo que desees
+        "flores.jpg",
+        "gatito.jpg",
+        "cielo.jpg"
+    ];
+    let imgCartaIdx = 0;
+    function cambiarImagenCarta() {
+        imgCartaIdx = (imgCartaIdx + 1) % imagenesCarta.length;
+        document.getElementById("imagenValeria").src = imagenesCarta[imgCartaIdx];
+    }
+
+    // Juego atrapacorazones
+    const player = document.getElementById('player');
+    const gameContainer = document.getElementById('gameContainer');
+    const scoreText = document.getElementById('scoreText');
+    const goodMessage = document.getElementById('goodMessage');
+    let score = 0;
+    let gameActive = false;
+    let heartsInterval, hearts = [];
+    let playerPos = 50;
+    const winScore = 8; // corazones necesarios para mensaje
+    let containerW = () => gameContainer.offsetWidth;
+
+    function startGame() {
+        score = 0;
+        scoreText.innerText = "Corazones atrapados: 0";
+        goodMessage.style.display = 'none';
+        playerPos = 50;
+        setPlayerPosition();
+        hearts.forEach(h => h.el.remove());
+        hearts = [];
+        clearInterval(heartsInterval);
+        gameActive = true;
+        heartsInterval = setInterval(spawnHeart, 900);
+        requestAnimationFrame(moveHearts);
+    }
+
+    function setPlayerPosition() {
+        player.style.left = playerPos + "%";
+    }
+
+    function spawnHeart() {
+        if (!gameActive) return;
+        let heartEl = document.createElement('div');
+        heartEl.className = "heart";
+        let emojilist = ["💖","💗","💓","💘"];
+        heartEl.innerHTML = emojilist[Math.floor(Math.random()*emojilist.length)];
+        let leftPerc = Math.random() * 86 + 2;
+        heartEl.style.left = leftPerc + "%";
+        heartEl.style.top = "0px";
+        gameContainer.appendChild(heartEl);
+        hearts.push({el:heartEl, left:leftPerc, top:0});
+    }
+
+    function moveHearts() {
+        if (!gameActive) return;
+        hearts.forEach(h => {
+            h.top += 3.7 + Math.random()*2.2;
+            h.el.style.top = h.top + "px";
+        });
+        hearts.forEach((h, idx) => {
+            if (h.top > (gameContainer.offsetHeight - 70)) {
+                let playerRect = player.getBoundingClientRect();
+                let heartRect = h.el.getBoundingClientRect();
+                if (Math.abs((heartRect.left+heartRect.width/2) - (playerRect.left+playerRect.width/2)) < 42) {
+                    h.el.innerHTML = "💥";
+                    setTimeout(() => h.el.remove(), 320);
+                    hearts.splice(idx,1);
+                    score++;
+                    scoreText.innerText = "Corazones atrapados: " + score;
+                    if(score === winScore) {
+                        endGame();
+                    }
+                } else if (h.top > gameContainer.offsetHeight) {
+                    h.el.remove();
+                    hearts.splice(idx,1);
+                }
+            }
+        });
+        if(gameActive) requestAnimationFrame(moveHearts);
+    }
+
+    function endGame() {
+        gameActive = false;
+        clearInterval(heartsInterval);
+        goodMessage.style.display = 'block';
+    }
+
+    // Control del unicornio (player)
+    document.addEventListener('keydown', function(e){
+        if(!gameActive) return;
+        if(e.key === "ArrowLeft" || e.key === "a"){
+            moveLeft();
+        }
+        if(e.key === "ArrowRight" || e.key === "d"){
+            moveRight();
+        }
+    });
+
+    function moveLeft() {
+        playerPos = Math.max(2, playerPos-8);
+        setPlayerPosition();
+    }
+    function moveRight() {
+        playerPos = Math.min(88, playerPos+8);
+        setPlayerPosition();
+    }
+
+    // Touch para móvil
+    gameContainer.addEventListener('touchstart', function(e){
+        if(!gameActive) return;
+        let x = e.touches[0].clientX;
+        let containerRect = gameContainer.getBoundingClientRect();
+        let perc = ((x-containerRect.left)/containerRect.width)*100;
+        playerPos = Math.max(2, Math.min(88, perc));
+        setPlayerPosition();
+    });
+
+    // Autoplay música en móviles (solicita interacción si lo requiere el navegador)
+    window.onload = function() {
+        var audio = document.getElementById('audioValeria');
+        function tryPlay() {
+            if (audio.paused) {
+                audio.play().catch(function(){});
+            }
+        }
+        tryPlay();
+        document.body.addEventListener('touchstart', tryPlay, {once:true});
+        document.body.addEventListener('click', tryPlay, {once:true});
+    }
+</script>
+</body>
+</html>
